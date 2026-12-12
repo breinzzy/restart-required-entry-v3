@@ -42,6 +42,10 @@ def validate(line: str) -> None:
         raise ValueError("line must be a single line")
     if line != line.strip():
         raise ValueError("line must be trimmed")
+    if "Restart required" not in line:
+        raise ValueError("line must contain 'Restart required'")
+    if "40 tabs" not in line:
+        raise ValueError("line must contain '40 tabs'")
 
 
 def main() -> int:
